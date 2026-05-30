@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>献立提案アプリ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-icon">🍳</div>
+      <h1 class="app-title">献立提案アプリ</h1>
+      <p class="app-subtitle">今ある食材を入力して、今日の献立を見つけよう</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="input-section">
+      <h2 class="section-title">
+        <span class="section-icon">🥦</span>
+        今ある食材を入れてください
+      </h2>
+      <p class="input-hint">カンマ区切りで複数まとめて入力できます（例：卵、玉ねぎ、じゃがいも）</p>
+
+      <div class="input-row">
+        <input
+          type="text"
+          id="ingredient-input"
+          class="ingredient-input"
+          placeholder="例：卵、玉ねぎ、じゃがいも"
+          autocomplete="off"
+        >
+        <button id="add-btn" class="btn btn--add">追加</button>
+      </div>
+      <p id="input-error" class="input-error" aria-live="polite"></p>
+
+      <div id="tag-container" class="tag-container" aria-label="追加した食材"></div>
+
+      <div class="action-row">
+        <button id="suggest-btn" class="btn btn--suggest" disabled>
+          🔍 献立を提案する
+        </button>
+        <button id="clear-btn" class="btn btn--clear">クリア</button>
+      </div>
+    </section>
+
+    <div id="loading-spinner" class="loading-spinner" hidden>
+      <div class="spinner"></div>
+      <p class="loading-text">AIシェフが献立を考えています…</p>
+    </div>
+
+    <div id="api-error" class="api-error" hidden>
+      <div class="api-error-icon">⚠️</div>
+      <p class="api-error-title">APIエラーが発生しました</p>
+      <p id="api-error-message" class="api-error-message"></p>
+      <button class="btn btn--clear" onclick="document.getElementById('api-error').hidden=true">閉じる</button>
+    </div>
+
+    <section id="result-section" class="result-section" hidden>
+      <h2 class="section-title">
+        <span class="section-icon">🍽️</span>
+        AIシェフの献立提案
+      </h2>
+      <p id="match-info" class="match-info"></p>
+      <div id="card-grid" class="card-grid"></div>
+    </section>
+
+    <section id="empty-state" class="empty-state" hidden>
+      <div class="empty-icon">😢</div>
+      <p class="empty-message">献立を提案できませんでした</p>
+      <p class="empty-sub">食材を変えて再度お試しください</p>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>献立提案アプリ &copy; 2026</p>
+  </footer>
+
+  <!-- ===== レシピ詳細モーダル ===== -->
+  <div id="modal-overlay" class="modal-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button id="modal-close" class="modal-close" onclick="closeModal()" aria-label="閉じる">×</button>
+
+      <h2 id="modal-title" class="modal-title"></h2>
+      <p id="modal-description" class="modal-description"></p>
+
+      <section class="modal-section">
+        <h3 class="modal-section-title">🥘 材料（2人前）</h3>
+        <ul id="modal-ingredients" class="modal-ingredients-list"></ul>
+      </section>
+
+      <section class="modal-section">
+        <h3 class="modal-section-title">🧂 使う調味料</h3>
+        <div id="modal-seasonings" class="modal-seasonings"></div>
+      </section>
+
+      <section class="modal-section">
+        <h3 class="modal-section-title">👨‍🍳 作り方</h3>
+        <ol id="modal-steps" class="modal-steps-list"></ol>
+      </section>
+
+      <section id="modal-missing-section" class="modal-section modal-missing-section" hidden>
+        <h3 class="modal-section-title">🛒 買い足す食材</h3>
+        <div id="modal-missing" class="modal-missing"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
